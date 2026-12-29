@@ -1,0 +1,66 @@
+:root{--bg:#fff;--soft:#f3f5f9;--ink:#1c2740;--muted:#55607a;--accent:#2f4fb5;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font:1.05rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:1rem 6vw}
+a{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:1rem}
+nav a,.name{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--accent)}
+.name{font-weight:700;font-size:1.25rem}
+main{max-width:60rem;margin:auto;padding:0 1.25rem}
+section{padding:4rem 0;border-bottom:1px solid var(--soft)}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.2;margin:.5rem 0 1rem}
+h2{font-size:1.7rem;margin-bottom:1.25rem}
+p{margin-bottom:.8rem;max-width:42rem}
+.label{color:var(--accent);font-weight:700}
+.lead{color:var(--muted);font-size:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:2px solid var(--accent);border-radius:.4rem;padding:.6rem 1.3rem;text-decoration:none;margin:.5rem .3rem 0 0}
+.outline{background:transparent;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.25rem}
+.card{background:var(--soft);border-radius:.6rem;padding:1.5rem}
+mark{background:#fff0b3;color:#1c2740}
+img{max-width:100%;height:auto;border-radius:.6rem}
+footer{text-align:center;padding:2rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Gentle creative touches */
+.hero{position:relative}
+.hero::after{content:"";position:absolute;right:0;top:2rem;width:9rem;height:9rem;border-radius:58% 42% 40% 60%;background:linear-gradient(135deg,#dcd3f7,#fbd9e4);z-index:-1;opacity:.8}
+h2::after{content:"";display:block;width:3.5rem;height:.35rem;border-radius:1rem;margin-top:.4rem;background:linear-gradient(90deg,var(--accent),#c77ab0)}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 26px #1c274022}
+.project{border-top:.35rem solid var(--accent)}
+.project+.project{border-top-color:#c77ab0}
+.project span{font-size:2.2rem}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* Livelier look: dark banner, chart, coloured cards and fade-in */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));align-items:center;gap:2rem;margin-top:1.5rem;padding:3rem 2rem;border:0;border-radius:1.5rem;color:#fff;background:linear-gradient(130deg,#111a3a,#3a3fa8 60%,#8a4f9e)}
+.hero::after{display:none}
+.hero .label{color:#8ff0d8}
+.hero .lead{color:#dfe3ff}
+.hero .btn{background:#8ff0d8;border-color:#8ff0d8;color:#111a3a}
+.hero .outline{background:transparent;color:#fff;border-color:#fff}
+.chart{width:100%;height:auto}
+.chart rect{fill:#ffffff40;transform-box:fill-box;transform-origin:bottom;animation:grow .9s ease-out backwards}
+.chart path{fill:none;stroke:#8ff0d8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw 2s ease-out}
+.chart line{stroke:#ffffff80;stroke-width:2}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+#skills .card:nth-child(1){background:#e4ecff;color:#1c2740}
+#skills .card:nth-child(2){background:#ddf6ee;color:#1c2740}
+#skills .card:nth-child(3){background:#fbe4ee;color:#1c2740}
+.js main>section:not(.hero){opacity:0;translate:0 30px;transition:opacity .7s,translate .7s}
+.js main>section.show{opacity:1;translate:0}
+@media(prefers-reduced-motion:reduce){.chart *{animation:none}.js main>section:not(.hero){opacity:1;translate:0;transition:none}}
+
+/* Light and dark mode */
+:root[data-theme="dark"]{--bg:#0f1426;--soft:#1b2340;--ink:#eef1ff;--muted:#b4bcda;--accent:#9db2ff;color-scheme:dark}
+:root[data-theme="dark"] .btn:not(.outline){color:#0f1426}
+header{z-index:5;align-items:center}
+#theme{font:inherit;cursor:pointer;background:var(--soft);color:var(--ink);border:1px solid var(--accent);border-radius:2rem;padding:.25rem .9rem}
+
+/* Fonts */
+body,button{font-family:Poppins,system-ui,sans-serif}
+h1,h2,h3,.name{font-family:"Playfair Display",Georgia,serif}
